@@ -48,3 +48,6 @@ Route::get('/veiculos/{indice}', [VeiculoController::class, 'show'])
 Route::fallback(function () {
     return response()->view('nao-encontrada', [], 404);
 });
+
+Route::get('/veiculos/json', [VeiculoController::class, 'json'])
+    ->name('veiculos.json');

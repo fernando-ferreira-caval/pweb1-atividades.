@@ -59,4 +59,14 @@ public function show(int $indice)
         'veiculo' => $veiculos[$indice]
     ]);
 }
+
+public function json()
+{
+    $dados = array_map(
+        fn ($veiculo) => $veiculo->paraArray(),
+        $this->itens()
+    );
+
+    return response()->json($dados);
+}
 }

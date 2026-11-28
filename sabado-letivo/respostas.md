@@ -137,11 +137,37 @@ Content-Type: text/html; charset=utf-8
 
 ### Saídas
 ```
-(cole aqui o curl.exe -i de /produtos/json)
+(curl -i http://127.0.0.1:8000/veiculos/json | grep -vi '^Set-Cookie:'
+  % Total    % Received % Xferd  Average SpeedTime    Time    Time   Current
+                                 Dload  UploadTotal   Spent   Left   Speed
+  0      0   0      0   0      0      0      0100    240   0    240   0      0   1065      0100    240   0    240   0      0   1063      0100    240   0    240   0      0   1062      0                            0
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Sat, 28 Nov 2026 19:03:36 GMT
+Content-Type: application/json
+
+[{"placa":"ABC-1234","modelo":"Mercedes-Benz","capacidade":20,"tipo":"\u00d4nibus"},{"placa":"DEF-5678","modelo":"Renault Master","capacidade":15,"tipo":"Van"},{"placa":"GHI-9012","modelo":"Volkswagen","capacidade":40,"tipo":"\u00d4nibus"}]
+)
 ```
 
-a) Saída colada acima.
-b) _(responda aqui)_
+a) curl -i http://127.0.0.1:8000/veiculos/json | grep -vi '^Set-Cookie:'
+  % Total    % Received % Xferd  Average SpeedTime    Time    Time   Current
+                                 Dload  UploadTotal   Spent   Left   Speed
+  0      0   0      0   0      0      0      0100    240   0    240   0      0   1065      0100    240   0    240   0      0   1063      0100    240   0    240   0      0   1062      0                            0
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Sat, 28 Nov 2026 19:03:36 GMT
+Content-Type: application/json
+
+[{"placa":"ABC-1234","modelo":"Mercedes-Benz","capacidade":20,"tipo":"\u00d4nibus"},{"placa":"DEF-5678","modelo":"Renault Master","capacidade":15,"tipo":"Van"},{"placa":"GHI-9012","modelo":"Volkswagen","capacidade":40,"tipo":"\u00d4nibus"}]
+
+b) _(Aparece um array contendo três objetos vazios ([{},{},{}]). Isso acontece porque os atributos das classes são privados e não são incluídos na conversão padrão para JSON. O método paraArray() resolve esse problema acessando os atributos privados dentro da classe e retornando seus valores em um array.)_
 
 ## R08: Formulário de cadastro
 
