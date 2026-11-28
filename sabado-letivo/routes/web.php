@@ -40,3 +40,11 @@ Route::redirect('/inicio', '/', 302);
 
 Route::get('/veiculos', [VeiculoController::class, 'index'])
     ->name('veiculos.index');
+
+Route::get('/veiculos/{indice}', [VeiculoController::class, 'show'])
+    ->whereNumber('indice')
+    ->name('veiculos.show');
+
+Route::fallback(function () {
+    return response()->view('nao-encontrada', [], 404);
+});

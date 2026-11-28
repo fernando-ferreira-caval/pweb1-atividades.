@@ -9,7 +9,9 @@
     <ul>
         @forelse ($veiculos as $indice => $veiculo)
             <li>
-                {{ $veiculo->getModelo() }}
+                <a href="{{ route('veiculos.show', $indice) }}">
+    {{ $veiculo->getModelo() }}
+</a>
                 ({{ $veiculo->tipo() }})
 
                 <p>Placa: {{ $veiculo->getPlaca() }}</p>

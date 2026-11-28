@@ -107,11 +107,31 @@ b) _(A requisição é recebida pela rota definida no web.php, que encaminha a e
 
 ### Saídas
 ```
-(cole aqui o curl.exe -i de /produtos/99 e /qualquer-coisa: primeira linha e Content-Type)
+(1-  curl -i -s http://127.0.0.1:8000/veiculos/99 |
+ grep -Ei '^(HTTP/|Content-Type:)'
+HTTP/1.1 404 Not Found
+Content-Type: text/html; charset=utf-8
+   
+   2-
+curl -i -s http://127.0.0.1:8000/qualquer-coisa | grep -Ei '^(HTTP/|Content-Type:)'
+HTTP/1.1 404 Not Found
+Content-Type: text/html; charset=utf-8)
 ```
 
-a) _(responda aqui)_
-b) Saídas coladas acima.
+a) _(Na requisição /veiculos/99, a rota foi encontrada e o método show() do VeiculoController foi executado. Como não existe um veículo na posição 99, o método abort(404) foi chamado.
+
+Na requisição /qualquer-coisa, nenhuma rota correspondente foi encontrada, fazendo com que o Route::fallback() fosse executado e retornasse a página personalizada com status 404.)_
+
+
+b) 1-  curl -i -s http://127.0.0.1:8000/veiculos/99 |
+ grep -Ei '^(HTTP/|Content-Type:)'
+HTTP/1.1 404 Not Found
+Content-Type: text/html; charset=utf-8
+   
+   2-
+curl -i -s http://127.0.0.1:8000/qualquer-coisa | grep -Ei '^(HTTP/|Content-Type:)'
+HTTP/1.1 404 Not Found
+Content-Type: text/html; charset=utf-8
 
 ## R07: JSON pelo controller
 
