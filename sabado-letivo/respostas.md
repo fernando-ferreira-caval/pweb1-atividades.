@@ -21,12 +21,77 @@ c) _(Porque o Laravel utiliza o autoload do Composer, seguindo o padrão PSR-4, 
 
 ### Saídas
 ```
-(cole aqui o curl.exe -i de /status, /manutencao e /inicio)
+( 1- curl -i http://127.0.0.1:8000/status
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Sat, 28 Nov 2026 17:59:10 GMT
+Content-Type: application/json
+Set-Cookie: XSRF-TOKEN=eyJpdiI6Ild1OHZPS3h1REo2d2IrZHhJSTkrUWc9PSIsInZhbHVlIjoiZUVJRDhzZFBmbVRVWjY2bEJhM2NzRlJCTDNVUlBqSnQ2bTlxZVNndWxHZXFxWDI4VkVNeE9MTm9xSE1GRGplWjhJSlR1V2F2M0hvbHhVUzlseXJoNWlSQ1hoWFlRTkltbzE2RFpwMTBETVpQNm04d0NpNzFSelVsNTUvZ21MWmciLCJtYWMiOiIwNTkyNzA0ZDgzMWRjZjk3MGNhZTBjYTM2ZjE2YjE5MTlkMTY0MjFkZTFiYjg4NTk3YzE5ZmM0YTVhY2Y2MzEzIiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 19:59:10 GMT; Max-Age=7199; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IlFqOU52d2lqZUROQkthaHpiV1RxWFE9PSIsInZhbHVlIjoiTVJPM3lWVVlpL3ZnbkFqbHRmMG1mZ2E0UW9PNCtsemh2cW5kais5aUhUUVZTZkkrRTAreEl0MExYSWt2UmJQN1FBWEkvc2VzT2xHeGRUb2R3U0pXdDJKMFFwbExvWWdhZ0JGcVYwbERFRW5mK3Z1WE51dGJyL3pXYll1WkhUMVIiLCJtYWMiOiI4OTQzZTA2ZmY0NjdmM2ViZmUxNWE3MGFkOTM1OTNlYWE3NDQ2YTE3ZmRkMmU0N2NkMGJiY2I0YWQyODdiOTVlIiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 19:59:10 GMT; Max-Age=7199; path=/; httponly; samesite=lax
+
+{"sistema":"Transporte Escolar","tema":"Tema 14","autor":"Fernando Everson Ferreira Cavalcante","versao":"1.0"}⏎                             
+
+~/D/P/p/sabado-letivo main*
+❯ curl -i http://127.0.0.1:8000/simular/10
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Content-Type: text/html; charset=utf-8
+Cache-Control: no-cache, private
+Date: Sat, 28 Nov 2026 17:59:15 GMT
+Set-Cookie: XSRF-TOKEN=eyJpdiI6InZBVWxNV1RlbVNGREZxME9YV2MwMlE9PSIsInZhbHVlIjoiejQzSnMrK0paUytpZzFGTG5jcUkyemdURFB5dzdzbmkwdW9GL2wvMWtJWHlvNjFxUndqWHdzNmpPWHJ1SlFMSU1XU1BsUmRiaW5lR0Noc1BKR2d5Q2tTa0JOenVSdmFlK2V4NThYYllYYkNlVkhBQktHV1RVMk5xL0EzUDlpemciLCJtYWMiOiI0Yjc5NDI5MzdjNGY4ZmFmYjFlZjcyMTMwZmI3ZGZmZTBhMWMxZjE0YjY5NzRhYWI3YWI3MTRlMjE3OTk1ZGNhIiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 19:59:15 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6ImN6YTZPaTBDaVdoYzMrTStKZGhsNlE9PSIsInZhbHVlIjoiNXJyVVFrWGtzUSt3VFdpUFBQK3k1U1FZNWFXVHozOVRzZUhoVGRzaUNsRkNXWHhyMkNtc0gwS0lKT3pXOGx3VVNMZU0xUFE5blJ0N05ybHR1bzlFblpyOXUzYTBaTG5tUjIvQ0xIcDdTT1EzUnNERmJTbjcxSGZyMmNOTEYwTXkiLCJtYWMiOiI3ZTU4YzcwNjYxNmMzNTdmYTk2YjEwYThlMDY4OGNiZTQyYzM1ODI2MWRhMTU3MTI2ZTcwMjBlODFhNGFlMzA5IiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 19:59:15 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+Uma viagem de 10 km custa R$ 50⏎     
+   
+   2- curl -i http://127.0.0.1:8000/manutencao
+HTTP/1.1 503 Service Unavailable
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Sat, 28 Nov 2026 17:59:27 GMT
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IndNTS8venVJNTR1d3Z5RFQrVndvdHc9PSIsInZhbHVlIjoiRnBMYnBrWTlYOWl6K1M4dGxOdkROK2d1VkplK0t0WVlaSHFpM25QZWFGd3Y2RHA5ZDdUR1VJMDVrQlg5ZENYZTg4ZnYrWTUrbk5acG1lZWpKUlMvczVnOTQ3R0owYmJyNVdQb3lISVFzQlNsdFlrNUVzRng1QWpDSThab0pNdFMiLCJtYWMiOiI4MTFmYjIxYTYxZWUxMjkyZWY0YzFlYTRkOTRhNTEwN2JlNzFlODUzMjQyY2EyZTkwMTY3MzQxOWVmOTUxM2ZkIiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 19:59:27 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6Ijcya2ZOd2R5L05ScXdpWEZyTjJudnc9PSIsInZhbHVlIjoiWnFTRE5sMWdWSDQ4QjJ0T1IraFRReTUyeEZRd1VwWXBYRHRiU21NRkdDYXBPeXVmV2JsU2xOSndWME41ZE51M1BINW1RTG1iRDVRcGpNUmpXa3lJRXRjeG9EeksrZ2lFN29BdGk4SU5QQkllbzdZV09iY244L1BDZjhUQ2lXZG8iLCJtYWMiOiI4OGJjZjkwYjQ0MGNlNmEyZGI2MzIzNTU2MTZhNDYyYTgxZDM1YWNkNDlhMDYxZmEyMDA4NTA1ZWE0NTMyYWIxIiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 19:59:27 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+Sistema em manutenção⏎        
+
+3- curl -i http://127.0.0.1:8000/inicio
+HTTP/1.1 302 Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Sat, 28 Nov 2026 17:59:35 GMT
+Location: /
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IkgxU0FkLzFwd0JsVDYxTGw3OHF4R3c9PSIsInZhbHVlIjoiRTFVTUtZcUFaUC85MGUyMXJrZ2czQWVNNVQ2QVhQenFiWHdpVXVQZnZ0djgxcE1qWUhHWDB1L3lIcWE3YXhjT0s2aUlJdWJXRnVGTmJjZ3ZSSEFVbURsT21jVmhtaGxCM1g1R2xFSjJpS2pVWk1VbFN5ME94d01QWjY2cjZXRUEiLCJtYWMiOiJiNWNiNjM3Y2ZlMzI0YzVjNWM2Nzg1MTZjYjhlMTIzNTllMzUyMzg4Y2YzNzk4ZGE0YzllZWVjMjhhZmU0MmEzIiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 19:59:35 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6Ilh4cUprR1FIV2FsOE5CRGdZRDhkc0E9PSIsInZhbHVlIjoiL0piek9jT3poUDgySlZ2dGtuWGlzdHlDMDAraWxtQ1NCSUMrNS9HVlVqR2VVNWw2Z1FqVFdSUWRGVG5CelRtZEtLYlRieGlmNnp2NG5SQSs5TjZOT2VjdFdjNC9peUlZSTNKN1BhbnM5bUFvQTFybGVRdkRmamdrUlNxMVBjNVIiLCJtYWMiOiI0YWRjYTNjZmMwYjdhYjNkZDg4NjBiMDExNTllZjIyYTdhOTE5MmI4MjU5OTNiMGRhYTE2MTdjNTM0ZGFiZTM5IiwidGFnIjoiIn0%3D; expires=Sat, 28 Nov 2026 19:59:35 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="refresh" content="0;url='/'" />
+
+        <title>Redirecting to /</title>
+    </head>
+    <body>
+        Redirecting to <a href="/">/</a>.
+    </body>
+</html>⏎             
+
+)
 ```
 
-a) Content-Type do /status: _(responda aqui)_ — Location do /inicio: _(responda aqui)_
-b) _(responda aqui)_
-c) _(responda aqui)_
+a) Content-Type do /status: _(Content-Type do /status: application/json — Location do /inicio: /)_
+b) _(O status retornado é 404, pois o método where() restringe os valores aceitos pelo parâmetro da rota. Como abc não atende à expressão regular definida, a rota não é reconhecida e a closure não é executada.)_
+c) _(Participaram o Model e a lógica de Controller. A classe Onibus representa o Model, pois possui a lógica de negócio responsável pelo cálculo do custo da viagem. A closure exerce a função de Controller, recebendo o parâmetro, criando o objeto e retornando o resultado. A View não foi utilizada, pois o resultado foi retornado diretamente como texto.)_
 
 ## R04: Layout, menu e página inicial
 
