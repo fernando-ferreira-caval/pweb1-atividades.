@@ -100,8 +100,8 @@ b) _(Porque o método route() gera o endereço a partir do nome da rota. Dessa f
 
 ## R05: A lista pelo controller
 
-a) _(responda aqui)_
-b) _(responda aqui)_
+a) _(Isso acontece devido ao polimorfismo. As classes Onibus e Van herdam o método abstrato calcularCusto() da classe Veiculo, mas cada uma possui sua própria implementação. Dessa forma, a mesma chamada de método realiza cálculos diferentes dependendo da classe do objeto.)_
+b) _(A requisição é recebida pela rota definida no web.php, que encaminha a execução para o método index() do VeiculoController. O Controller utiliza as classes do domínio para criar os objetos e os encaminha para a View veiculos.index, que utiliza os objetos para gerar o HTML retornado ao navegador.)_
 
 ## R06: Detalhe, abort(404) e fallback
 

@@ -42,14 +42,16 @@ o nome de uma rota.*
 
 ## Interação 3
 
-- **Item:**
-- **LLM:**
-- **Prompt:**
+- **Item:*R05*
+- **LLM:*ChatGPT*
+- **Prompt:*pronto deu tudo certo, vamos seguir*
   > 
-- **Resumo da resposta:**
+- **Resumo da resposta:*pronto deu tudo certo, vamos seguir*
 - **Classificação:**
 - **O que aconteceu / o que corrigi:**
-- **O que aprendi:**
+- **O que aprendi:*Aprendi como o Controller utiliza as classes do
+domínio e encaminha objetos para uma View, além
+do funcionamento do @forelse.*
 
 ## Interação 4
 

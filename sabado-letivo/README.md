@@ -32,4 +32,7 @@ Pasta: `app/Domain/_(Pasta)_`
 | Verbo | Endereço | Nome | Quem atende |
 |---|---|---|---|
 | GET | / | inicio | closure + view inicio |
+|GET |/veiculos | veiculos.index|VeiculoController@index |
+| | | | |
+| | | | |
 | | | | |

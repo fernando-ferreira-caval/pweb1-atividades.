@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Domain\Transporte\Onibus;
+use App\Http\Controllers\VeiculoController;
 
 Route::get('/', function () {
     return view('inicio', [
@@ -36,3 +37,6 @@ Route::get('/manutencao', function () {
 });
 
 Route::redirect('/inicio', '/', 302);
+
+Route::get('/veiculos', [VeiculoController::class, 'index'])
+    ->name('veiculos.index');
