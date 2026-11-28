@@ -1,6 +1,6 @@
 # Diário do LLM (R09)
 
-LLM(s) usado(s): _(ex.: ChatGPT, Gemini, Claude, Copilot)_
+LLM(s) usado(s): _(ChatGPT)_
 
 Classificação:
 - **A** Funcionou de primeira
@@ -12,14 +12,18 @@ Classificação:
 
 ## Interação 1
 
-- **Item:** _(R02 a R08)_
-- **LLM:** _(qual)_
+- **Item:** _(R02)_
+- **LLM:** _(LLM: ChatGPT)_
 - **Prompt:**
-  > _(cole o prompt exato)_
-- **Resumo da resposta:** _(o que ele sugeriu, em poucas linhas)_
+  > _(Prompt: me guia para concluir cada umas destas tarefas,
+deste enviar commits ate realiza-la em si)_
+- **Resumo da resposta:** _(A IA orientou a criação das classes Veiculo, Onibus e Van,
+adaptando-as para o Laravel e utilizando o cálculo do
+custo de uma viagem como método polimórfico.)_
 - **Classificação:** _(A, B, C ou D)_
 - **O que aconteceu / o que corrigi:** _(responda aqui)_
-- **O que aprendi:** _(responda aqui)_
+- **O que aprendi:** _(Aprendi como organizar classes utilizando namespaces
+no Laravel e como aplicar polimorfismo em classes filhas.)_
 
 ## Interação 2
 

@@ -1,18 +1,21 @@
 # Respostas: sábado letivo (28/11/2026)
 
-Nome: _(seu nome)_
-Tema: _(número e nome)_
+Nome: _(Fernando Everson Ferreira Cavalcante)_
+Tema: _(Tema 14: Transporte Escolar)_
 
 ## R02: Classes do domínio
 
 ### Saída do tinker
 ```
-(cole aqui a saída do terminal)
+(1- = 50.0
+2-  30.0
+3-   InvalidArgumentException  A capacidade deve ser maior que zero.
+)
 ```
 
 a) Saída colada acima.
-b) Tabela de classes preenchida no README.md: _(sim/não)_
-c) _(responda aqui)_
+b) Tabela de classes preenchida no README.md: _(sim)_
+c) _(Porque o Laravel utiliza o autoload do Composer, seguindo o padrão PSR-4, que permite localizar automaticamente os arquivos das classes a partir dos seus namespaces e nomes, sem precisar utilizar require manualmente.)_
 
 ## R03: Rotas rápidas
 

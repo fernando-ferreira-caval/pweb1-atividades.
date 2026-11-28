@@ -1,9 +1,11 @@
 # Sábado letivo (28/11/2026): do PHP ao Laravel com apoio de LLM
 
-**Aluno(a):** _(seu nome)_
-**Tema:** _(número e nome do tema, ex.: 01 - Feira Digital do Sertão)_
-**Problema que o sistema resolve:** _(uma frase)_
-**Versão do Laravel:** _(saída de `php artisan --version`)_
+**Aluno(a):** _(Fernando Everson Ferreira Cavalcante)_
+**Tema:** _(Tema 14: Transporte Escolar)_
+**Problema que o sistema resolve:** _(O sistema tem como objetivo facilitar o gerenciamento
+dos veículos utilizados no transporte escolar,
+permitindo a consulta e o cadastro de ônibus e vans.)_
+**Versão do Laravel:** _(saída de `Laravel Framework 13.44.1`)_
 
 ## Como rodar
 
@@ -22,8 +24,8 @@ Pasta: `app/Domain/_(Pasta)_`
 | Classe | Mãe ou filha | O que o método polimórfico faz nela |
 |---|---|---|
 | _(Produto)_ | mãe (abstrata) | _(declara `calcularPreco`)_ |
-| | filha | |
-| | filha | |
+| Onibus| filha |Calcula o custo multiplicando a distância por 5 |
+|Van | filha |Calcula o custo multiplicando a distância por 3 |
 
 ## Rotas (R10)
 
