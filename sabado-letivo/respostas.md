@@ -172,22 +172,31 @@ b) _(Aparece um array contendo três objetos vazios ([{},{},{}]). Isso acontece 
 ## R08: Formulário de cadastro
 
 a) Testes:
-1. Enviar vazio: _(o que apareceu)_
-2. Preço `abc`: _(o que apareceu)_
-3. Preço `0`: _(o que apareceu)_
+1. Enviar vazio: _(The tipo field is required. The placa field is required. The modelo field is required. The capacidade field is required.
+
+)_
+2. Preço `abc`: _(The capacidade field must be an integer)_
+3. Preço `0`: _(A capacidade deve ser maior que zero. _
 4. Cadastro certo: _(o que apareceu)_
 
-b) _(responda aqui)_
+b) _(A classe Veiculo recusou o cadastro, pois seu construtor verifica se a capacidade é maior que zero. A exceção lançada foi capturada pelo catch do Controller, que utilizou o withErrors() para encaminhar a mensagem ao formulário. A diretiva @error foi responsável por exibir a mensagem na tela.)_
 
 c)
 ```
-(cole aqui a primeira linha do curl.exe -i -X POST)
+(curl -i -X POST http://127.0.0.1:8000/veiculos
+ 2>/dev/null | head -n 1
+HTTP/1.1 419 unknown status
+
+
+)
 ```
-_(por que 419?)_
+_(O status 419 ocorre porque a requisição POST foi enviada sem um token CSRF válido. O Laravel utiliza essa proteção para evitar requisições fraudulentas.)_
 
-d) _(responda aqui)_
+d) _(A sessão guarda os dados em um array para permitir que sejam armazenados e recuperados sem depender da serialização dos objetos. Como os atributos das classes são privados, uma serialização em JSON não incluiria esses atributos automaticamente. Por isso, o método criar() utiliza os dados da sessão para reconstruir os objetos a cada requisição.
 
-e) _(responda aqui)_
+Acrescente a versão do Laravel e o resultado da verificação da configuração de serialização.)_
+
+e) _(O formulário envia uma requisição POST para /veiculos. A rota encaminha os dados para o método store() do VeiculoController, que realiza a validação e cria o objeto. Após a criação, os dados são armazenados na sessão e o Controller retorna um redirecionamento para a listagem. O navegador realiza uma segunda requisição, GET /veiculos, que executa o método index() e retorna a lista atualizada com a mensagem de sucesso. Ao todo, acontecem duas requisições após o clique em Cadastrar.)_
 
 ## R10: Testes finais e explicações
 

@@ -10,8 +10,16 @@
     </header>
 
     <main>
-        @yield('conteudo')
-    </main>
+
+    @if (session('sucesso'))
+        <p style="color: green;">
+            {{ session('sucesso') }}
+        </p>
+    @endif
+
+    @yield('conteudo')
+
+</main>
 
     <footer>
         <p>Fernando Everson Ferreira Cavalcante</p>

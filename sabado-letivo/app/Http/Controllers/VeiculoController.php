@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Domain\Transporte\Veiculo;
 use App\Domain\Transporte\Onibus;
 use App\Domain\Transporte\Van;
+use Illuminate\Http\Request;
+use InvalidArgumentException;
 
 class VeiculoController extends Controller
 {
@@ -68,5 +70,32 @@ public function json()
     );
 
     return response()->json($dados);
+}
+public function create()
+{
+    return view('veiculos.create');
+}
+
+public function store(Request $request)
+{
+    $dados = $request->validate([
+        'tipo' => 'required|in:onibus,van',
+        'placa' => 'required|string|min:3',
+        'modelo' => 'required|string|min:3',
+        'capacidade' => 'required|integer'
+    ]);
+
+    try {
+        $veiculo = $this->criar($dados);
+    } catch (InvalidArgumentException $e) {
+        return back()
+            ->withErrors(['capacidade' => $e->getMessage()])
+            ->withInput();
+    }
+
+    session()->push('veiculos', $dados);
+
+    return redirect()->route('veiculos.index')
+        ->with('sucesso', "{$veiculo->getModelo()} cadastrado!");
 }
 }
