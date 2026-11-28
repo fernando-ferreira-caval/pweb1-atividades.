@@ -4,8 +4,11 @@ use Illuminate\Support\Facades\Route;
 use App\Domain\Transporte\Onibus;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('inicio', [
+        'sistema' => 'Transporte Escolar',
+        'tema' => 'Tema 14: Transporte Escolar'
+    ]);
+})->name('inicio');
 
 Route::get('/sobre', function () {
     return 'Sistema de gerenciamento de transporte escolar.';

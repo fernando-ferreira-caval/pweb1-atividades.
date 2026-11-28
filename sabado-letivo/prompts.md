@@ -27,14 +27,18 @@ no Laravel e como aplicar polimorfismo em classes filhas.)_
 
 ## Interação 2
 
-- **Item:**
-- **LLM:**
-- **Prompt:**
+- **Item:* R04*
+- **LLM:* ChatGPT*
+- **Prompt:*bora*
   > 
-- **Resumo da resposta:**
+- **Resumo da resposta:*A IA orientou a criação do layout, do menu e da página
+inicial utilizando Blade, explicando suas diretivas
+e o funcionamento das rotas nomeadas.*
 - **Classificação:**
 - **O que aconteceu / o que corrigi:**
-- **O que aprendi:**
+- **O que aprendi:*Aprendi como reutilizar a estrutura HTML de uma página
+utilizando layouts e como gerar links utilizando
+o nome de uma rota.*
 
 ## Interação 3
 

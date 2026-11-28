@@ -14,7 +14,7 @@ Tema: _(Tema 14: Transporte Escolar)_
 ```
 
 a) Saída colada acima.
-b) Tabela de classes preenchida no README.md: _(sim)_
+b) Tabela de classes preenchida no README.md: _(feito)_
 c) _(Porque o Laravel utiliza o autoload do Composer, seguindo o padrão PSR-4, que permite localizar automaticamente os arquivos das classes a partir dos seus namespaces e nomes, sem precisar utilizar require manualmente.)_
 
 ## R03: Rotas rápidas
@@ -95,8 +95,8 @@ c) _(Participaram o Model e a lógica de Controller. A classe Onibus representa 
 
 ## R04: Layout, menu e página inicial
 
-a) _(responda aqui)_
-b) _(responda aqui)_
+a) _(O Blade juntou os arquivos layouts/app.blade.php, partials/menu.blade.php e inicio.blade.php para montar a página inicial.)_
+b) _(Porque o método route() gera o endereço a partir do nome da rota. Dessa forma, caso o endereço seja alterado no web.php, não será necessário modificar os links que utilizam o nome da rota.)_
 
 ## R05: A lista pelo controller
 
