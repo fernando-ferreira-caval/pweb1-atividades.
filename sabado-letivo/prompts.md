@@ -20,7 +20,7 @@ deste enviar commits ate realiza-la em si)_
 - **Resumo da resposta:** _(A IA orientou a criação das classes Veiculo, Onibus e Van,
 adaptando-as para o Laravel e utilizando o cálculo do
 custo de uma viagem como método polimórfico.)_
-- **Classificação:** _(A, B, C ou D)_
+- **Classificação:** _(A)_
 - **O que aconteceu / o que corrigi:** _(responda aqui)_
 - **O que aprendi:** _(Aprendi como organizar classes utilizando namespaces
 no Laravel e como aplicar polimorfismo em classes filhas.)_
@@ -34,7 +34,7 @@ no Laravel e como aplicar polimorfismo em classes filhas.)_
 - **Resumo da resposta:*A IA orientou a criação do layout, do menu e da página
 inicial utilizando Blade, explicando suas diretivas
 e o funcionamento das rotas nomeadas.*
-- **Classificação:**
+- **Classificação:*A*
 - **O que aconteceu / o que corrigi:**
 - **O que aprendi:*Aprendi como reutilizar a estrutura HTML de uma página
 utilizando layouts e como gerar links utilizando
@@ -47,7 +47,7 @@ o nome de uma rota.*
 - **Prompt:*pronto deu tudo certo, vamos seguir*
   > 
 - **Resumo da resposta:*pronto deu tudo certo, vamos seguir*
-- **Classificação:**
+- **Classificação:*A*
 - **O que aconteceu / o que corrigi:**
 - **O que aprendi:*Aprendi como o Controller utiliza as classes do
 domínio e encaminha objetos para uma View, além

@@ -31,8 +31,15 @@ Pasta: `app/Domain/_(Pasta)_`
 
 | Verbo | Endereço | Nome | Quem atende |
 |---|---|---|---|
-| GET | / | inicio | closure + view inicio |
-|GET |/veiculos | veiculos.index|VeiculoController@index |
-| | | | |
-| | | | |
-| | | | |
+| GET | / | inicio | Closure |
+| GET | /sobre | — | Closure |
+| GET | /status | — | Closure |
+| GET | /simular/{quantidade} | — | Closure |
+| GET | /manutencao | — | Closure |
+| GET | /inicio | — | RedirectController |
+| GET | /veiculos | veiculos.index | VeiculoController@index |
+| GET | /veiculos/{indice} | veiculos.show | VeiculoController@show |
+| GET | /veiculos/json | veiculos.json | VeiculoController@json |
+| GET | /veiculos/novo | veiculos.create | VeiculoController@create |
+| POST | /veiculos | veiculos.store | VeiculoController@store |
+| GET | Endereço inexistente | — | Closure (fallback) |

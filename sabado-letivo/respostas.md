@@ -202,26 +202,82 @@ e) _(O formulário envia uma requisição POST para /veiculos. A rota encaminha 
 
 ### route:list
 ```
-(cole aqui a saída de php artisan route:list --except-vendor)
+(GET|HEAD   / ..... inicio › routes/web.php:7
+  ANY        inicio Illuminate\Routing › Redi…
+  GET|HEAD   manutencao .... routes/web.php:35
+  GET|HEAD   simular/{quantidade} routes/web.…
+  GET|HEAD   sobre ......... routes/web.php:14
+  GET|HEAD   status ........ routes/web.php:18
+  GET|HEAD   veiculos veiculos.index › Veicul…
+  POST       veiculos veiculos.store › Veicul…
+  GET|HEAD   veiculos/json veiculos.json › Ve…
+  GET|HEAD   veiculos/novo veiculos.create › …
+  GET|HEAD   veiculos/{indice} veiculos.show …
+  GET|HEAD   {fallbackPlaceholder} routes/web…
+
+                           Showing [12] routes
+)
 ```
 
 ### Caminho de três requisições
-1. Closure: _(ex.: GET /simular/2 -> rota (web.php) -> closure -> objeto ProdutoPorPeso -> texto 200)_
-2. Controller e view: _(responda aqui)_
-3. JSON: _(responda aqui)_
+1. Closure: _(GET /simular/2 -> rota (web.php) -> closure ->
+objeto Onibus -> calcularCusto(2) -> texto 200)_
+
+2. Controller e view: _(GET /veiculos -> rota (web.php) ->
+VeiculoController@index -> itens() ->
+objetos de App\Domain\Transporte ->
+view veiculos.index -> HTML 200)_
+
+3. JSON: _(GET /veiculos/json -> rota (web.php) ->
+VeiculoController@json -> itens() ->
+objetos de App\Domain\Transporte ->
+paraArray() -> response()->json() -> JSON 200)_
 
 ### Perguntas de revisão
 1. Qual a diferença entre uma requisição GET e uma POST? Dê um exemplo de cada no seu sistema.
-   _(responda aqui)_
+   _(O GET é utilizado para solicitar informações ao servidor, enquanto o POST é utilizado para enviar informações para serem processadas pelo servidor.
+
+No sistema, o GET /veiculos é utilizado para consultar a lista de veículos, enquanto o POST /veiculos é utilizado para enviar os dados de um novo veículo para cadastro.)_
+
 2. O que o `declare(strict_types=1);` muda? O que aconteceria ao passar `'12'` (texto) para um parâmetro `float` com ele ligado?
-   _(responda aqui)_
+   _(O declare(strict_types=1); ativa a verificação estrita dos tipos escalares no PHP, impedindo determinadas conversões automáticas de tipos.
+
+Ao passar a string '12' para um parâmetro do tipo float, seria lançado um TypeError, pois o valor informado é uma string e não um número.
+
+Para isso acontecer, a chamada da função ou do método precisa ser realizada em um arquivo com a tipagem estrita ativada.)_
+
+
 3. Por que os atributos das suas classes são `private`? Como a view consegue mostrar o nome do item?
-   _(responda aqui)_
+   _(Os atributos são privados para garantir o encapsulamento, impedindo que sejam acessados ou modificados diretamente fora da classe.
+
+A View consegue acessar essas informações através dos métodos públicos, como o getModelo(), que retorna o modelo do veículo.)_
+
+
 4. Qual a diferença entre `{{ $x }}` e `{!! $x !!}` no Blade? Qual é mais seguro e por quê?
-   _(responda aqui)_
+   _(O {{ $x }} exibe o conteúdo da variável realizando o escape dos caracteres HTML. Já o {!! $x !!} exibe o conteúdo sem realizar esse tratamento, permitindo que códigos HTML sejam interpretados pelo navegador.
+
+O {{ $x }} é mais seguro, pois ajuda a impedir ataques XSS, evitando que códigos maliciosos inseridos pelo usuário sejam interpretados como parte da página.)_
+
+
 5. No seu projeto, onde está o Model, a View e o Controller? (Lembre: ainda não usamos banco de dados.)
-   _(responda aqui)_
+   _(O Model está nas classes Veiculo, Onibus e Van, dentro da pasta app/Domain/Transporte, responsáveis pelos dados e pelas regras de negócio.
+
+A View está nos arquivos Blade da pasta resources/views, responsáveis pela apresentação das informações.
+
+O Controller está no arquivo app/Http/Controllers/VeiculoController.php, responsável por receber as requisições encaminhadas pelas rotas, utilizar as classes do domínio e retornar as respostas.
+
+Não utilizamos um banco de dados para armazenar os veículos diretamente. Os veículos cadastrados são armazenados na sessão.)_
+
 6. O que acontece se uma rota nova for escrita abaixo do `Route::fallback`?
-   _(responda aqui)_
+   _(O Route::fallback deve ser colocado no final do arquivo de rotas, pois é responsável por atender requisições que não correspondem a nenhuma das rotas definidas no sistema.
+
+No Laravel, uma rota normal válida tem prioridade sobre o fallback, mesmo quando declarada depois dele. Entretanto, manter o fallback no final é a organização recomendada pela atividade e evita confusões na definição das rotas.
+
+Essa distinção é importante: o fallback não necessariamente impede uma rota declarada depois dele de funcionar. A documentação oficial define o fallback como a rota executada quando nenhuma outra corresponde à requisição.)_
+
 7. O que significam os códigos 200, 302, 404, 419 e 503? Em que parte do seu sistema cada um aparece?
-   _(responda aqui)_
+   _(200|	Requisição realizada com sucesso|	Ao acessar /veiculos, /status ou outras páginas válidas.
+302	|Redirecionamento temporário	|Ao acessar /inicio ou após cadastrar um veículo com sucesso.
+404	|Recurso não encontrado|	Ao acessar /veiculos/99 ou uma rota inexistente.
+419|	Código utilizado pelo Laravel para indicar, entre outros casos, falha na validação CSRF|	Ao enviar um POST sem um token CSRF válido.
+503|	Serviço indisponível|	Ao acessar /manutencao.)_
