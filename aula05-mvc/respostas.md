@@ -204,3 +204,57 @@ sem informar um nome.
 
 Ocorre um erro, pois a função exige um argumento,
 mas nenhum valor foi informado.
+
+
+
+## Atividade 03
+
+Foi atribuído um nome à rota sobre, criado um
+redirecionamento e uma resposta personalizada para
+páginas inexistentes.
+
+### Teste de /inicio
+
+```
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="refresh" content="0;url='/'" />
+
+        <title>Redirecting to /</title>
+    </head>
+    <body>
+        Redirecting to <a href="/">/</a>.
+    </body>
+</html>⏎         
+```
+
+### Teste de /qualquer-coisa
+
+```
+Essa página não existe no sistema de Transporte Escolar.⏎    
+```
+
+### Alteração da URL
+
+A URL da rota sobre foi alterada para /quem-somos,
+mantendo seu nome. O link da página de contato
+continuou funcionando sem precisar ser alterado.
+
+### Perguntas
+
+1. Na saída de /inicio, qual é o status e qual
+cabeçalho diz para onde ir? Onde vimos isso na Aula 01?
+
+O status é 302 Found e o cabeçalho Location indica
+o endereço para onde o usuário será redirecionado.
+Isso foi visto no estudo das respostas HTTP e
+dos redirecionamentos.
+
+2. Por que o link continuou funcionando depois
+que a URL mudou?
+
+Porque o link utiliza o nome da rota, e o Laravel
+gera automaticamente a URL associada a esse nome.
