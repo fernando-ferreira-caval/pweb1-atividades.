@@ -402,3 +402,33 @@ O rastreamento da exceção foi omitido devido ao tamanho da saída.
 2. Como um formulário da sua própria página consegue passar por essa proteção?
 
 Utilizando a diretiva @csrf, que gera um campo oculto contendo um token. Esse token é enviado junto com os dados do formulário e validado pelo Laravel.
+
+
+
+## Atividade 06
+
+Foi criada uma rota que envia uma lista de veículos para uma view, utilizando @forelse para exibir os veículos e @if para destacar aqueles com capacidade superior a 30 passageiros.
+
+### Testes
+
+![Listagem de veículos](prints/atividade06-listagem.png)
+
+![Lista vazia](prints/atividade06-listagem2.png)
+
+![Teste com proteção XSS](prints/atividade06-listagem3.png)
+
+![Teste sem proteção XSS](prints/atividade06-listagem4.png)
+
+### Perguntas
+
+1. Qual a diferença entre {{ }} e {!! !!}? Qual função da Aula 02 o {{ }} usa por baixo?
+
+O {{ }} exibe o conteúdo como texto, evitando que códigos HTML e JavaScript inseridos nos dados sejam interpretados pelo navegador.
+
+O {!! !!} exibe o conteúdo sem aplicar essa proteção, permitindo a execução do código JavaScript utilizado no teste.
+
+A função utilizada internamente é a htmlspecialchars(), através da função e() do Laravel.
+
+2. Por que usar @forelse em vez de @foreach com um @if separado?
+
+Porque o @forelse permite percorrer uma lista e verificar se ela está vazia na mesma estrutura, sem precisar criar uma condição separada.

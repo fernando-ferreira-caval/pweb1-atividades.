@@ -59,3 +59,24 @@ footer {
     text-align: center;
     padding: 20px;
 }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+}
+
+th {
+    background-color: blueviolet;
+    color: white;
+    padding: 16px;
+    text-align: left;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid #ddd;
+}
+
+tbody tr:hover {
+    background-color: #f3e8ff;
+}

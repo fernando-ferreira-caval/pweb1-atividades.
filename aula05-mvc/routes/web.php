@@ -30,4 +30,16 @@ Route::post('/mensagem', function () {
 
 Route::fallback(function () {
     return response('Essa página não existe no sistema de Transporte Escolar.', 404);
+
+    
 });
+
+Route::get('/veiculos', function () {
+    $veiculos = [
+        ['modelo' => 'Mercedes-Benz', 'placa' => 'ABC-1234', 'capacidade' => 40],
+        ['modelo' => 'Fiat Ducato', 'placa' => 'DEF-5678', 'capacidade' => 15],
+        ['modelo' => 'Renault Master', 'placa' => 'GHI-9012', 'capacidade' => 16],
+    ];
+
+    return view('veiculos.index', ['veiculos' => $veiculos]);
+})->name('veiculos.index');
