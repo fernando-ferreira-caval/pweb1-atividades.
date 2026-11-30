@@ -258,3 +258,147 @@ que a URL mudou?
 
 Porque o link utiliza o nome da rota, e o Laravel
 gera automaticamente a URL associada a esse nome.
+
+
+## Atividade 04
+
+Foi criada uma rota /mensagem que aceita apenas requisições POST. Foram realizados testes utilizando diferentes métodos HTTP.
+
+### Rotas registradas
+
+```
+php artisan route:list --path=mensagem
+
+POST       mensagem ..... routes/web.php:27
+
+Showing [1] routes
+```
+
+### GET em /sobre
+
+```
+curl -i -H "Accept: application/json" http://127.0.0.1:8000/sobre
+
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Mon, 30 Nov 2026 23:20:45 GMT
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=[omitido]
+Set-Cookie: laravel-session=[omitido]
+
+Essa página não existe no sistema de Transporte Escolar.
+```
+
+### GET em /inicio
+
+```
+curl -i http://127.0.0.1:8000/inicio
+
+HTTP/1.1 302 Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Mon, 30 Nov 2026 23:20:50 GMT
+Location: /
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=[omitido]
+Set-Cookie: laravel-session=[omitido]
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="refresh" content="0;url='/'" />
+
+        <title>Redirecting to /</title>
+    </head>
+    <body>
+        Redirecting to <a href="/">/</a>.
+    </body>
+</html>
+```
+
+### GET em /veiculos/abc
+
+```
+curl -i -H "Accept: application/json" http://127.0.0.1:8000/veiculos/abc
+
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Mon, 30 Nov 2026 23:20:54 GMT
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=[omitido]
+Set-Cookie: laravel-session=[omitido]
+
+Essa página não existe no sistema de Transporte Escolar.
+```
+
+### GET em /mensagem
+
+```
+curl -i -H "Accept: application/json" http://127.0.0.1:8000/mensagem
+
+HTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Mon, 30 Nov 2026 23:20:59 GMT
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=[omitido]
+Set-Cookie: laravel-session=[omitido]
+
+Essa página não existe no sistema de Transporte Escolar.
+```
+
+O resultado esperado era 405, pois a rota aceita apenas POST. Porém, foi retornado 404 por conta do fallback criado na atividade anterior.
+
+### POST em /mensagem
+
+```
+curl -i -X POST -H "Accept: application/json" http://127.0.0.1:8000/mensagem
+
+HTTP/1.1 419 unknown status
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Mon, 30 Nov 2026 23:21:04 GMT
+Content-Type: application/json
+Set-Cookie: laravel-session=[omitido]
+
+{
+    "message": "CSRF token mismatch.",
+    "exception": "Symfony\\Component\\HttpKernel\\Exception\\HttpException",
+    ...
+}
+```
+
+O rastreamento da exceção foi omitido devido ao tamanho da saída.
+
+### Tabela
+
+| Situação | Status | O que significa |
+|---|---|---|
+| GET em /sobre | 404 | A URL foi alterada para /quem-somos. |
+| GET em /inicio | 302 | Redirecionamento para outra página. |
+| GET em /veiculos/abc | 404 | O parâmetro não atende à restrição numérica. |
+| GET em /mensagem | 404 | O fallback interceptou a requisição GET. |
+| POST em /mensagem pelo curl | 419 | A requisição não possui um token CSRF válido. |
+
+### Perguntas
+
+1. O POST pelo curl devolveu 419. Que proteção é essa? Qual cookie da atividade 02 da aula anterior tem relação com ela?
+
+É a proteção CSRF, que serve para impedir requisições falsificadas feitas por outros sites. O cookie relacionado a essa proteção é o XSRF-TOKEN.
+
+2. Como um formulário da sua própria página consegue passar por essa proteção?
+
+Utilizando a diretiva @csrf, que gera um campo oculto contendo um token. Esse token é enviado junto com os dados do formulário e validado pelo Laravel.
