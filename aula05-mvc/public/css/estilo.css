@@ -157,3 +157,17 @@ tbody tr:hover {
     border-radius: 6px;
     margin-bottom: 20px;
 }
+
+.acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.excluir {
+    background-color: #dc2626;
+}
+
+.excluir:hover {
+    background-color: #b91c1c;
+}

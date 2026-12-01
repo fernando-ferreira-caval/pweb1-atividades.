@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PaginaController;
 use App\Http\Controllers\VeiculoController;
+use App\Http\Controllers\RotaController;
 
 Route::get('/', [PaginaController::class, 'inicio'])->name('inicio');
 
@@ -33,6 +34,7 @@ Route::post('/mensagem', function () {
     return 'Mensagem recebida';
 });
 
+Route::resource('rotas', RotaController::class);
 
 
 Route::fallback(function () {

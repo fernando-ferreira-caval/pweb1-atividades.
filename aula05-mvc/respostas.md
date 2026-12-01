@@ -1135,3 +1135,381 @@ Porque o redirecionamento gera uma nova requisição GET. Dessa forma, ao atuali
 Os itens podem continuar disponíveis enquanto a sessão estiver válida. Caso a sessão expire ou seja perdida, os registros deixam de estar disponíveis.
 
 O uso de um banco de dados permitirá armazenar esses registros de forma persistente.
+
+
+
+## Atividade 10
+
+Foi criado um Resource Controller para gerenciar as rotas escolares do sistema, utilizando a classe Rota, que possui um objeto Veiculo como atributo.
+
+Foram implementadas as funcionalidades de listagem, cadastro, detalhes e exclusão, utilizando a sessão para armazenar os registros.
+
+### Saída do route:list
+
+```
+Cole aqui a saída de php artisan route:list --name=rotas.
+```
+
+### Tabela
+
+| Método | Verbo HTTP | URI | Nome da rota | Para que serve |
+|---|---|---|---|---|
+| index | GET | /rotas | rotas.index | Listar registros |
+| create | GET | /rotas/create | rotas.create | Exibir formulário de cadastro |
+| store | POST | /rotas | rotas.store | Cadastrar registro |
+| show | GET | /rotas/{rota} | rotas.show | Exibir detalhes |
+| edit | GET | /rotas/{rota}/edit | rotas.edit | Exibir formulário de edição |
+| update | PUT/PATCH | /rotas/{rota} | rotas.update | Atualizar registro |
+| destroy | DELETE | /rotas/{rota} | rotas.destroy | Excluir registro |
+
+### Testes
+
+![Listagem vazia](prints/atv10-vazio.png)
+
+![Cadastro](prints/atv10-cadastro.png)
+
+![Detalhes](prints/atv10-detalhes.png)
+
+![Exclusão](prints/atv10-exclusao.png)
+
+### Teste DELETE pelo curl
+
+```
+
+❯ curl -i -X DELETE -H "Accept: application/json" http://127.0.0.1:8000/rotas/0
+HTTP/1.1 419 unknown status
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Tue, 01 Dec 2026 00:36:06 GMT
+Content-Type: application/json
+Set-Cookie: laravel-session=eyJpdiI6IlMyVlkzVWhsOXRRMDcyNzlXTzdFNkE9PSIsInZhbHVlIjoiYWpqQUcyaTNaUmhRQ2lGcWd6ZXVQd1NianNiN054VWw1eGE3eHBLWnI4VkF4TS9rbXUvazhjem8yL25HdHJkK1RyeGlDSVdSdXNyQjVhOHpqU1hLSVZpd1dkN0dxL2hEMGZaMW5wT0ZiM2h3a3Q0alVtZEQyRzZQTkVBLzVHcEwiLCJtYWMiOiIwOTUyYjYyNjFmOGNmZmEyMWI3NzE1ZWIyZmJhNmI1YWMzNmZhZjNmNDg2MDgyNGIyOTA2Y2EwYWI5NzYwMDg1IiwidGFnIjoiIn0%3D; expires=Tue, 01 Dec 2026 02:36:06 GMT; Max-Age=7199; path=/; httponly; samesite=lax
+
+{
+    "message": "CSRF token mismatch.",
+    "exception": "Symfony\\Component\\HttpKernel\\Exception\\HttpException",
+    "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php",
+    "line": 779,
+    "trace": [
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Foundation/Exceptions/Handler.php",
+            "line": 721,
+            "function": "prepareException",
+            "class": "Illuminate\\Foundation\\Exceptions\\Handler",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Routing/Pipeline.php",
+            "line": 51,
+            "function": "render",
+            "class": "Illuminate\\Foundation\\Exceptions\\Handler",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 224,
+            "function": "handleException",
+            "class": "Illuminate\\Routing\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/View/Middleware/ShareErrorsFromSession.php",
+            "line": 48,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\View\\Middleware\\ShareErrorsFromSession",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php",
+            "line": 120,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php",
+            "line": 63,
+            "function": "handleStatefulRequest",
+            "class": "Illuminate\\Session\\Middleware\\StartSession",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Session\\Middleware\\StartSession",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/AddQueuedCookiesToResponse.php",
+            "line": 36,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Cookie\\Middleware\\AddQueuedCookiesToResponse",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/EncryptCookies.php",
+            "line": 74,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Cookie\\Middleware\\EncryptCookies",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 137,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 834,
+            "function": "then",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 813,
+            "function": "runRouteWithinStack",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 777,
+            "function": "runRoute",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Routing/Router.php",
+            "line": 766,
+            "function": "dispatchToRoute",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+            "line": 200,
+            "function": "dispatch",
+            "class": "Illuminate\\Routing\\Router",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 180,
+            "function": "{closure:Illuminate\\Foundation\\Http\\Kernel::dispatchToRouter():197}",
+            "class": "Illuminate\\Foundation\\Http\\Kernel",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
+            "line": 38,
+            "function": "{closure:Illuminate\\Pipeline\\Pipeline::prepareDestination():178}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php",
+            "line": 31,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php",
+            "line": 38,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php",
+            "line": 51,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\TrimStrings",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php",
+            "line": 27,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Http\\Middleware\\ValidatePostSize",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php",
+            "line": 110,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php",
+            "line": 61,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Http\\Middleware\\HandleCors",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php",
+            "line": 58,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Http\\Middleware\\TrustProxies",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php",
+            "line": 22,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php",
+            "line": 28,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 219,
+            "function": "handle",
+            "class": "Illuminate\\Http\\Middleware\\ValidatePathEncoding",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php",
+            "line": 137,
+            "function": "{closure:{closure:Illuminate\\Pipeline\\Pipeline::carry():194}:195}",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+            "line": 175,
+            "function": "then",
+            "class": "Illuminate\\Pipeline\\Pipeline",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php",
+            "line": 144,
+            "function": "sendRequestThroughRouter",
+            "class": "Illuminate\\Foundation\\Http\\Kernel",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Foundation/Application.php",
+            "line": 1228,
+            "function": "handle",
+            "class": "Illuminate\\Foundation\\Http\\Kernel",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/public/index.php",
+            "line": 20,
+            "function": "handleRequest",
+            "class": "Illuminate\\Foundation\\Application",
+            "type": "->"
+        },
+        {
+            "file": "/home/fernando/Documentos/Programa\u00e7\u00e3o web I/pweb1-atividades./aula05-mvc/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php",
+            "line": 23,
+            "function": "require_once"
+        }
+    ]
+}⏎                                             
+
+```
+
+### Perguntas
+
+1. HTML só envia formulários com GET ou POST. Como o Laravel sabe que o botão de excluir é um DELETE?
+
+A diretiva @method('DELETE') cria um campo oculto chamado _method com o valor DELETE. O Laravel identifica esse campo e interpreta a requisição POST como uma requisição DELETE.
+
+2. Qual status o curl -X DELETE devolveu? Por quê?
+
+Retornou o status 419, pois a requisição não possuía um token CSRF válido. O Laravel bloqueou a requisição antes de executar o método destroy.
+
+3. Compare: quantas linhas de rota você escreveu na atividade 09 para duas ações, e quantas aqui para sete? Que vantagem e que cuidado isso traz?
+
+Na atividade 09 foram necessárias duas declarações de rota para o cadastro. Na atividade 10 foi utilizada apenas uma declaração com Route::resource para registrar sete rotas.
+
+A vantagem é reduzir a quantidade de código e seguir um padrão de organização. É necessário ter cuidado com os nomes dos métodos e com as rotas geradas automaticamente.
+
+Os métodos edit e update não foram implementados, pois eram opcionais nesta atividade.
