@@ -12,25 +12,33 @@
             <th>Modelo</th>
             <th>Placa</th>
             <th>Capacidade</th>
+            <th>Tipo</th>
             <th>Classificação</th>
+            <th>Ações</th>
         </tr>
     </thead>
 
     <tbody>
-        @forelse ($veiculos as $veiculo)
+        @forelse ($veiculos as $id => $veiculo)
             <tr>
-                <td>{{ $veiculo['modelo'] }}</td>
-                <td>{{ $veiculo['placa'] }}</td>
-                <td>{{ $veiculo['capacidade'] }}</td>
+                <td>{{ $veiculo->getModelo() }}</td>
+                <td>{{ $veiculo->getPlaca() }}</td>
+                <td>{{ $veiculo->getCapacidade() }}</td>
+                <td>{{ $veiculo->getTipo() }}</td>
                 <td>
-                    @if ($veiculo['capacidade'] > 30)
+                    @if ($veiculo->getCapacidade() > 30)
                         Alta capacidade
                     @endif
+                </td>
+                <td>
+                    <a class="botao" href="{{ route('veiculos.show', $id) }}">
+                        Detalhes
+                    </a>
                 </td>
             </tr>
         @empty
             <tr>
-                <td colspan="4">Nenhum veículo cadastrado.</td>
+                <td colspan="6">Nenhum veículo cadastrado.</td>
             </tr>
         @endforelse
     </tbody>
