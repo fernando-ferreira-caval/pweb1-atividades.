@@ -5,6 +5,9 @@
 @section('conteudo')
 
 <h1>Veículos cadastrados</h1>
+<a class="botao" href="{{ route('veiculos.create') }}">
+    Cadastrar veículo
+</a>
 
 <table>
     <thead>

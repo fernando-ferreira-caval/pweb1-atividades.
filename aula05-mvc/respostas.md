@@ -1089,3 +1089,49 @@ e método devem ser executados.
 O controller processa os dados e envia os objetos
 para a view. O Blade transforma a view em HTML,
 que é retornado ao navegador.
+
+
+
+## Atividade 09
+
+Foi criado um formulário para cadastrar veículos, utilizando validação dos dados e armazenamento na sessão.
+
+### Teste com campos vazios
+
+![Campos vazios](prints/atv9-erro1.png)
+
+### Teste com capacidade inválida
+![Campos vazios](prints/atv9-vazio.png)
+
+
+### Teste com cadastro correto
+
+![Capacidade inválida](prints/atv-teste3.png)
+
+### Teste sem CSRF
+
+mesmo de antes
+
+### Correções realizadas
+
+Durante o teste de cadastro, ocorreu um erro ao tentar acessar os métodos de um veículo armazenado como array.
+
+O problema foi corrigido armazenando os dados validados na sessão e reconstruindo os objetos ao recuperar esses dados.
+
+Também foi necessário limpar os registros antigos da sessão.
+
+### Perguntas
+
+1. Quando a validação falha, por que os campos continuam preenchidos? Quem faz isso?
+
+O Laravel guarda temporariamente os dados enviados na sessão. A função old() recupera esses dados e preenche novamente os campos do formulário.
+
+2. Por que o store redireciona em vez de mostrar uma view diretamente? O que acontece se o usuário apertar F5?
+
+Porque o redirecionamento gera uma nova requisição GET. Dessa forma, ao atualizar a página, os dados do formulário não são enviados novamente, evitando cadastros duplicados.
+
+3. Os itens cadastrados continuam lá depois que você fecha o navegador? Por quê? O que vai resolver isso nas próximas aulas?
+
+Os itens podem continuar disponíveis enquanto a sessão estiver válida. Caso a sessão expire ou seja perdida, os registros deixam de estar disponíveis.
+
+O uso de um banco de dados permitirá armazenar esses registros de forma persistente.

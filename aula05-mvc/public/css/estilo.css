@@ -111,3 +111,49 @@ tbody tr:hover {
 .card-veiculo p {
     margin-bottom: 10px;
 }
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 600px;
+    padding: 30px;
+    background-color: white;
+    border: 2px solid blueviolet;
+    border-radius: 12px;
+}
+
+.formulario label {
+    font-weight: bold;
+}
+
+.formulario input,
+.formulario select {
+    padding: 12px;
+    border: 1px solid blueviolet;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: white;
+}
+
+.formulario input:focus,
+.formulario select:focus {
+    outline: 2px solid blueviolet;
+}
+
+.formulario .botao {
+    text-align: center;
+    font-size: 16px;
+}
+
+.erro {
+    color: #dc2626;
+    font-size: 14px;
+}
+
+.sucesso {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}

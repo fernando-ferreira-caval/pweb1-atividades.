@@ -10,8 +10,12 @@
     @include('partials.menu')
 
     <main>
-        @yield('conteudo')
-    </main>
+    @if (session('sucesso'))
+        <p class="sucesso">{{ session('sucesso') }}</p>
+    @endif
+
+    @yield('conteudo')
+</main>
 
     <footer>Programação Web I | IFCE Campus Boa Viagem</footer>
 </body>
