@@ -337,3 +337,65 @@ motoristas (7 rotas do resource): Usa GET, POST, PUT|PATCH e DELETE (index, crea
 
 c) Por que os formulários de edit e destroy usam @method('PUT') e @method('DELETE')
 Porque formulários HTML nativos suportam exclusivamente os métodos GET e POST no atributo method. Para enviar requisições RESTful PUT/PATCH (atualização) e DELETE (exclusão), o formulário é submetido via POST contendo o campo oculto _method gerado pelas diretivas Blade @method('PUT') e @method('DELETE'), que o Laravel intercepta e roteia para update() e destroy().
+
+
+## Tarefa 10: Cache de rotas e fechamento
+
+### a) Saída de `php artisan route:cache`, `ls -lh bootstrap/cache/` e `php artisan route:clear`
+
+```text
+   INFO  Routes cached successfully.  
+
+total 72K
+-rwxr-xr-x 1 fernando fernando 830  9 dez 08:40 packages.php
+-rwxr-xr-x 1 fernando fernando 42K  9 dez 19:40 routes-v7.php
+-rwxr-xr-x 1 fernando fernando 23K  9 dez 08:40 services.php
+
+   INFO  Route cache cleared successfully.  
+Arquivo criado: bootstrap/cache/routes-v7.php (42 KB), contendo o mapa compilado de todas as rotas da aplicação para carregamento rápido em produção.
+
+b) Por que o route:cache só passou depois de limpar rotas duplicadas e por que não manter ativo em desenvolvimento
+Conflito de nomes e Closures: O route:cache serializa todas as rotas em um único arquivo PHP e exige que cada rota nomeada tenha um identificador único. Se houvesse duas rotas com o mesmo nome (inicio ou contato, por exemplo), o comando falharia com erro de nome duplicado (Unable to prepare route ... for serialization. Another route has already been assigned name).
+
+Por que limpar em desenvolvimento: Com o cache ativo, o Laravel ignora completamente as alterações feitas em routes/web.php e continua servindo apenas o arquivo compilado bootstrap/cache/routes-v7.php. Por isso, em ambiente de desenvolvimento executamos php artisan route:clear para que novas rotas e ajustes tenham efeito imediato.
+
+c) Saída final de php artisan route:list --except-vendor (27 rotas)
+Plaintext
+  GET|HEAD        / inicio › PaginaController@inicio
+  GET|HEAD        admin admin.painel › AdminController@painel
+  GET|HEAD        admin/ajuda ...... admin.ajuda
+  POST            admin/limpar admin.limpar › AdminController@limpar
+  GET|POST|HEAD   contato contato › PaginaController@contato
+  ANY             eco ........ routes/web.php:19
+  ANY             frota Illuminate\Routing\RedirectController
+  ANY             inicio Illuminate\Routing\RedirectController
+  GET|HEAD        manutencao ................... 
+  GET|HEAD        motoristas motoristas.index › MotoristaController@index
+  POST            motoristas motoristas.store › MotoristaController@store
+  GET|HEAD        motoristas/create motoristas.create › MotoristaController@create
+  GET|HEAD        motoristas/{indice} motoristas.show › MotoristaController@show
+  PUT|PATCH       motoristas/{indice} motoristas.update › MotoristaController@update
+  DELETE          motoristas/{indice} motoristas.destroy › MotoristaController@destroy
+  GET|HEAD        motoristas/{indice}/edit motoristas.edit › MotoristaController@edit
+  GET|HEAD        simular/{quantidade} routes/web.php:32
+  GET|HEAD        sobre .................. sobre
+  GET|HEAD        status ..... routes/web.php:23
+  GET|HEAD        veiculos veiculos.index › VeiculoController@index
+  POST            veiculos veiculos.store › VeiculoController@store
+  GET|HEAD        veiculos/create veiculos.create › VeiculoController@create
+  GET|HEAD        veiculos/json veiculos.json › VeiculoController@json
+  ANY             veiculos/novo Illuminate\Routing\RedirectController
+  GET|HEAD        veiculos/{indice} veiculos.show › VeiculoController@show
+  GET|HEAD        veiculos/{indice}/simular/{quantidade?} veiculos.simular › VeiculoController@simular
+  GET|HEAD        {fallbackPlaceholder} routes/web.php:76
+
+                             Showing [27] routes
+d) Histórico de commits (git log --oneline)
+Plaintext
+d4aff00 (HEAD -> main, origin/main, origin/HEAD) feat(revisao-t09): implementa recurso completo de motoristas
+b077197 feat(revisao-t07): cria area administrativa com grupo
+c159845 feat(revisao-t05): move a simulacao para o controller com dois parametros
+e6fc0c6 feat(revisao-t04): cria contato com match e eco com any
+a220572 refactor(revisao-t03): usa Route::view e cria redirecionamento 301
+e389580 docs(revisao-t02): registra o route:list com filtros
+80502f8 chore(revisao-t01): parte do projeto do sa:
