@@ -4,4 +4,6 @@
     <a href="{{ route('veiculos.index') }}">Veículos</a>
 
     <a href="{{ route('veiculos.create') }}">Cadastrar</a>
+
+    <a href="{{ route('sobre') }}">Sobre</a>
 </nav>

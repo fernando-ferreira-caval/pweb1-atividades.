@@ -11,9 +11,6 @@ Route::get('/', function () {
     ]);
 })->name('inicio');
 
-Route::get('/sobre', function () {
-    return 'Sistema de gerenciamento de transporte escolar.';
-});
 
 Route::get('/status', function () {
     return [
@@ -32,9 +29,6 @@ Route::get('/simular/{quantidade}', function (float $quantidade) {
     return "Uma viagem de $quantidade km custa R$ $custo";
 })->where('quantidade', '[0-9]+(\.[0-9]+)?');
 
-Route::get('/manutencao', function () {
-    return response('Sistema em manutenção', 503);
-});
 
 Route::redirect('/inicio', '/', 302);
 
@@ -57,3 +51,8 @@ Route::get('/veiculos/json', [VeiculoController::class, 'json'])
 
 Route::post('/veiculos', [VeiculoController::class, 'store'])
     ->name('veiculos.store');
+
+    
+Route::view('/sobre', 'sobre', ['versao' => '2.0'])->name('sobre');
+Route::view('/manutencao', 'manutencao', [], 503);
+Route::permanentRedirect('/frota', '/veiculos');

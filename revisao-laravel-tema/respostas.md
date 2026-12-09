@@ -102,3 +102,72 @@ Sessão (session()): usada no R08 do sábado para armazenar e ler a lista de ve�
 Proteção CSRF (@csrf): usada no formulário POST de cadastro para validar o token da sessão e evitar o erro 419 Page Expired.
 
 Mensagens flash (with('sucesso', ...) / session('sucesso')) e erros de validação ($errors / old()): usadas ao redirecionar após o envio de um formulário.
+
+
+
+## Tarefa 03: Lendo o mapa de rotas
+
+### Saídas
+
+
+a)  curl -I http://127.0.0.1:8000/frota
+HTTP/1.1 301 Moved Permanently
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Date: Wed, 09 Dec 2026 12:48:26 GMT
+Location: /veiculos
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6InlWMDRWVW1sajhyY083cDE0Z0RmbFE9PSIsInZhbHVlIjoiWDBlK3dUbmJzc250aS9XL09vL3NqMEEvNnl6a2tmd2h4NkdYRDRSdGdWVitiM0tYK1IwN242Qk9GZVNIRGdrdXZyV2M2d09PZ1g1R0h4QUttREFrKzVGaVFGTVhsY0hORnhSK1F4amtPNzBQM3FQNXpZNklZaUpabldNL29KYmsiLCJtYWMiOiI2NTlhN2I1M2RmYzBhNDM4NjMwZGY2ODQ0ZDhmY2QxZmRkNjZiN2E3ZTY4OWU4ZjFjZTk5Y2YwZDNjZjcwZWE1IiwidGFnIjoiIn0%3D; expires=Wed, 09 Dec 2026 14:48:26 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IkttQjJ2UDEvalZ2ZUpXRmQ4M2MzTGc9PSIsInZhbHVlIjoic1FjVG1xWjlmZ0JDRkgwVkVVN3d2TmZzbTJrOGtNSXozcC80VGczYWZSbnNEcjRRNkNmNlZqRFg5aUFYc3c3b1ovRVZLeTh6N2x1UnBNaHZvVnB6N2R0c1ZRMFZJZFhXT0pHOTIrUWxJTjdUQjMvaUZwM0puTlo4SjgwS0RpblgiLCJtYWMiOiI4YWMyNTZjN2EzNzgzNzg0MjFmOTUzNjE5OTllODhjMTZhNzc4YjQwYzljYzcyZjZhZjg5MGViZGYzYTRkMWMwIiwidGFnIjoiIn0%3D; expires=Wed, 09 Dec 2026 14:48:26 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+
+
+curl -I http://127.0.0.1:8000/inicio
+HTTP/1.1 302 Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Wed, 09 Dec 2026 12:49:06 GMT
+Location: /
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IjMvTFlHSHRhajVXaTFiS0dLYURYcHc9PSIsInZhbHVlIjoiZmppRGdIOEdPWXQ5YXpaNitORWI5SmNjS0ZrQmNwMi9oUTViNEJJb0hWUWpONEFxWUR1Z1gyYjZEMUgyNFozSk1UZ2x6WVJiNzNaVU50UnRHU0RibURGMnE2aWtQYm9MV3JYVEFKL2NrQThRRVBZQzNOTnE4Szl3bWdtRDVSa2siLCJtYWMiOiJiZDc3Yjc0MjZiODM3ZDE2NGVlYTYwODI1NTQ3ZTlkYjk0MzUzYTIzODZjNTJkOGEyYzJhMmExMzc3ZmEzNDUzIiwidGFnIjoiIn0%3D; expires=Wed, 09 Dec 2026 14:49:06 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6ImIwdWw3b1YxdHcxV2NqL0N3c0I1TXc9PSIsInZhbHVlIjoiMDVsdmpVdjU1bC95TjVjSHBkNnVFeFc2c1haWjgyL2l1V0MzSnprOU0rdEVFQ01BNjZvaUJIMjZFK1puQXN0SGdRRlBMK1NqS05uUndCOSs5SE1oS2NabFVrcDMwWnhPREI5d0h4MTNmVzFCZjU4WXZ4Y1ptUzhXT1dTbmdEZmIiLCJtYWMiOiIyNGY2OWQ3OGNlZTAwN2U5NGVhZWUxNWQxOGU3ZWNjZThiMjQ0YjQzYTE4ZmQ2YjYwNzk3OTk3YzJmNzE5YWI2IiwidGFnIjoiIn0%3D; expires=Wed, 09 Dec 2026 14:49:06 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+
+Diferença entre 301 e 302: O 302 Found indica um redirecionamento temporário (o endereço original continua válido e os navegadores/buscadores devem continuar consultando ele). O 301 Moved Permanently indica que o endereço mudou definitivamente para o novo destino, permitindo que navegadores e mecanismos de busca atualizem seus caches e índices.
+
+Por que merece 301: Porque a URL antiga (/frota ou /catalogo) foi descontinuada em definitivo após a reorganização das rotas para /veiculos.
+
+b) curl -i http://127.0.0.1:8000/manutencao
+HTTP/1.1 503 Service Unavailable
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Wed, 09 Dec 2026 12:49:40 GMT
+Content-Type: text/html; charset=utf-8
+Set-Cookie: XSRF-TOKEN=eyJpdiI6IlV3MVEzK2hPVHEvT2lScjRYeGtLTVE9PSIsInZhbHVlIjoiZjFjTkpGVDEyelRDblpmV2FoSVdPWHhZSUsySHRFNm1KcE1CazlxYktMeHJBYmlPWjd1UGxxanArYnhobTNySU9CL3EzNGtscGdmRE9ZTUsrK1JhNGVMMytycFZEVUZLQWRjamZhMHBNSGxlei90QmNRbHJ1V1hHUjA4TGl2VlIiLCJtYWMiOiI3YWM0MmYyNDQzZDU4OWRjNDk0ZDQ2MjRkMDM2ZDc4NTNkMTQ5YjQxNzhhNmRhODgwMzc0M2Y2NTFlZTU0ODNjIiwidGFnIjoiIn0%3D; expires=Wed, 09 Dec 2026 14:49:40 GMT; Max-Age=7200; path=/; samesite=lax
+Set-Cookie: laravel-session=eyJpdiI6IjlIejlBTEFQV0hIZUR5VFVsYUQ2Znc9PSIsInZhbHVlIjoiZ2NrRDBHNXVEdW1PSFpualRSOVVPOEgrTFE0UDRoZXE0cGlkUTVoVFAzaC9sNklWblZHZThFdVZtSXY0MXFvdmZxR3ZtQ2JaR1RnZGNtSm9hYkQ0WUFNQW1Pam5qZWc1Zll5RnVLMUJWVGxLOFFiU0IzSFNkdThXL2xrTzhPVjQiLCJtYWMiOiJlOWRjMGNkMGRiNGNhMjJkMzllNWNkN2NhYmRkOTJhNjk4Y2UzZGZhYWRmMDVkYWYwNmMxNmQ5NzkwNDM5MWYxIiwidGFnIjoiIn0%3D; expires=Wed, 09 Dec 2026 14:49:40 GMT; Max-Age=7200; path=/; httponly; samesite=lax
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema em Manutenção</title>
+</head>
+<body>
+    <h1>Sistema em manutenção</h1>
+    <p>Estamos realizando melhorias no sistema de Transporte Escolar. Tente novamente em instantes.</p>
+</body>
+
+Content-Type: text/html; charset=utf-8.
+
+O que mudou em relação ao sábado: No sábado letivo, a rota usava uma closure com response('Sistema em manutenção', 503) retornando apenas texto puro; agora o Route::view entrega um documento HTML completo renderizado pelo Blade, mantendo o status 503 sem precisar escrever uma função anônima.
+
+c) Quando usar Route::view e quando é preciso um controller?
+
+Usa-se Route::view para páginas estáticas ou informativas simples que apenas exibem uma view (com ou sem dados fixos e código HTTP específico), sem lógica de negócio.
+
+Usa-se um Controller quando a rota precisa processar regras de negócio, ler/gravar dados na sessão ou banco de dados, validar requisições ou tomar decisões dinâmicas antes de escolher a resposta.
