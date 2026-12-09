@@ -294,3 +294,46 @@ c) O que muda se tirar o ponto de name('admin.') e onde o sistema quebra
 Sem o ponto final (name('admin')), o Laravel concatena o prefixo diretamente aos nomes internos, registrando adminpainel, adminajuda e adminlimpar em vez de admin.painel, admin.ajuda e admin.limpar.
 
 O sistema quebra imediatamente na renderização do menu (partials/menu.blade.php), pois route('admin.painel') lança uma RouteNotFoundException: Route [admin.painel] not defined.
+
+## Tarefa 08: Do grupo ao `Route::resource`
+
+### a) Saída de `php artisan route:list --name=veiculos`
+
+```text
+  GET|HEAD   veiculos veiculos.index › VeiculoController@index
+  POST       veiculos veiculos.store › VeiculoController@store
+  GET|HEAD   veiculos/create veiculos.create › VeiculoController@create
+  GET|HEAD   veiculos/json veiculos.json › VeiculoController@json
+  GET|HEAD   veiculos/{indice} veiculos.show › VeiculoController@show
+  GET|HEAD   veiculos/{indice}/simular/{quantidade?} veiculos.simular › VeiculoController@simular
+
+                              Showing [6] routes
+b) Status HTTP e cabeçalhos dos testes com curl -I
+curl -I http://127.0.0.1:8000/veiculos/novo: Retornou HTTP/1.1 301 Moved Permanently com o cabeçalho Location: /veiculos/create, redirecionando a URL legada diretamente para a rota padrão de criação do Route::resource.
+
+curl -I http://127.0.0.1:8000/veiculos/abc: Retornou HTTP/1.1 404 Not Found, pois o Route::pattern('indice', '[0-9]+') definido no AppServiceProvider restringe {indice} apenas a números, fazendo com que /veiculos/abc caia na rota fallback.
+
+c) Por que o grupo com json e simular deve vir ANTES do Route::resource
+Porque o Route::resource registra a rota dinâmica GET /veiculos/{indice} (veiculos.show). Se o resource viesse primeiro e não houvesse restrição numérica em {indice}, uma requisição para GET /veiculos/json seria capturada pelo parâmetro curinga {indice} com o valor "json", acionando o método show('json') em vez do método json(). Registrar as rotas literais antes das rotas parametrizadas garante prioridade de correspondência.
+
+## Tarefa 09: Um segundo recurso do domínio — Motoristas
+
+### a) Saída de `php artisan route:list --name=motoristas`
+
+```text
+  GET|HEAD        motoristas motoristas.index › MotoristaController@index
+  POST            motoristas motoristas.store › MotoristaController@store
+  GET|HEAD        motoristas/create motoristas.create › MotoristaController@create
+  GET|HEAD        motoristas/{indice} motoristas.show › MotoristaController@show
+  PUT|PATCH       motoristas/{indice} motoristas.update › MotoristaController@update
+  DELETE          motoristas/{indice} motoristas.destroy › MotoristaController@destroy
+  GET|HEAD        motoristas/{indice}/edit motoristas.edit › MotoristaController@edit
+
+                              Showing [7] routes
+b) Comparação entre os verbos HTTP de veiculos e motoristas
+veiculos (4 rotas do resource): Usa apenas GET e POST (index, create, store, show), pois foi declarado com ->only(['index', 'create', 'store', 'show']) e não possui edição nem exclusão.
+
+motoristas (7 rotas do resource): Usa GET, POST, PUT|PATCH e DELETE (index, create, store, show, edit, update, destroy), pois foi declarado como um Route::resource completo sem restrições.
+
+c) Por que os formulários de edit e destroy usam @method('PUT') e @method('DELETE')
+Porque formulários HTML nativos suportam exclusivamente os métodos GET e POST no atributo method. Para enviar requisições RESTful PUT/PATCH (atualização) e DELETE (exclusão), o formulário é submetido via POST contendo o campo oculto _method gerado pelas diretivas Blade @method('PUT') e @method('DELETE'), que o Laravel intercepta e roteia para update() e destroy().

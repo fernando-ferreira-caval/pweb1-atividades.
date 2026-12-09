@@ -10,4 +10,6 @@
     <a href="{{ route('contato') }}">Contato</a>
 
     <a href="{{ route('admin.painel') }}">Admin</a>
+
+    <a href="{{ route('motoristas.index') }}">Motoristas</a>
 </nav>
