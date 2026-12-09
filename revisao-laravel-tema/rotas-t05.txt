@@ -1,0 +1,25 @@
+
+   ParseError 
+
+  syntax error, unexpected token "public", expecting end of file
+
+  at app/Http/Controllers/VeiculoController.php:103
+     99▕         ->with('sucesso', "{$veiculo->getModelo()} cadastrado!");
+    100▕ }
+    101▕ }
+    102▕ 
+  ➜ 103▕ public function simular(Request $request, int $indice, float $quantidade = 1)
+    104▕ {
+    105▕     $veiculo = $this->itens()[$indice] ?? abort(404);
+    106▕     $total = $veiculo->calcularCusto($quantidade);
+    107▕
+
+      [2m+1 vendor frames [22m
+
+  2   [internal]:0
+      Composer\Autoload\ClassLoader::loadClass()
+      [2m+7 vendor frames [22m
+
+  10  [internal]:0
+      Illuminate\Foundation\Console\RouteListCommand::{closure:Illuminate\Foundation\Console\RouteListCommand::getRoutes():133}()
+

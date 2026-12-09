@@ -1,0 +1,25 @@
+
+   ReflectionException 
+
+  Class "PaginaController" does not exist
+
+  at vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php:290
+    286▕             if ($this->isFrameworkController($route)) {
+    287▕                 return false;
+    288▕             }
+    289▕ 
+  ➜ 290▕             $path = (new ReflectionClass($route->getControllerClass()))
+    291▕                 ->getFileName();
+    292▕         } else {
+    293▕             return false;
+    294▕         }
+
+      [2m+3 vendor frames [22m
+
+  4   [internal]:0
+      Illuminate\Foundation\Console\RouteListCommand::{closure:Illuminate\Foundation\Console\RouteListCommand::getRoutes():133}()
+      [2m+17 vendor frames [22m
+
+  22  artisan:16
+      Illuminate\Foundation\Application::handleCommand()
+

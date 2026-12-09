@@ -54,9 +54,29 @@ Route::get('/veiculos/{indice}', [VeiculoController::class, 'show'])
     ->whereNumber('indice')
     ->name('veiculos.show');
 
-Route::fallback(function () {
-    return response()->view('nao-encontrada', [], 404);
+
+    Route::controller(PaginaController::class)->group(function () {
+    Route::get('/', 'inicio')->name('inicio');
+    Route::match(['get', 'post'], '/contato', 'contato')->name('contato');
 });
+
+Route::controller(VeiculoController::class)
+    ->prefix('veiculos')
+    ->name('veiculos.')
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/json', 'json')->name('json');
+        Route::get('/novo', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{indice}', 'show')->whereNumber('indice')->name('show');
+        Route::get('/{indice}/simular/{quantidade?}', 'simular')
+            ->whereNumber('indice')
+            ->where('quantidade', '[0-9]+(\.[0-9]+)?')
+            ->name('simular');
+    });
+
+
+
 
 Route::get('/veiculos/json', [VeiculoController::class, 'json'])
     ->name('veiculos.json');
@@ -71,3 +91,14 @@ Route::post('/veiculos', [VeiculoController::class, 'store'])
 Route::view('/sobre', 'sobre', ['versao' => '2.0'])->name('sobre');
 Route::view('/manutencao', 'manutencao', [], 503);
 Route::permanentRedirect('/frota', '/veiculos');
+
+Route::get('/veiculos/{indice}/simular/{quantidade?}', [VeiculoController::class, 'simular'])
+    ->whereNumber('indice')
+    ->where('quantidade', '[0-9]+(\.[0-9]+)?')
+    ->name('veiculos.simular');
+
+
+    
+Route::fallback(function () {
+    return response()->view('nao-encontrada', [], 404);
+});

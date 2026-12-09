@@ -23,6 +23,17 @@
         @endforeach
     </ul>
 
+    <h2>Simular viagem</h2>
+<ul>
+    @foreach ([5, 10, 25.5] as $qtd)
+        <li>
+            <a href="{{ route('veiculos.simular', ['indice' => $indice, 'quantidade' => $qtd]) }}">
+                Simular {{ $qtd }} km
+            </a>
+        </li>
+    @endforeach
+</ul>
+
     <a href="{{ route('veiculos.index') }}">Voltar</a>
 
 @endsection

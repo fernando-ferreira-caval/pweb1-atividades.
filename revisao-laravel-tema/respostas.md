@@ -215,3 +215,37 @@ c) Por que o DELETE no /contato deu um código e o POST pelo curl deu outro?
 O DELETE retornou 405 Method Not Allowed porque a rota /contato foi registrada com Route::match(['get', 'post'], ...), aceitando apenas GET e POST; o próprio roteador recusou o método DELETE antes dos middlewares de sessão/CSRF.
 
 Já o POST é um verbo aceito pela rota, então ele passou pelo roteamento, mas foi bloqueado logo em seguida pelo middleware de segurança CSRF com 419 por não conter um token @csrf válido.
+
+
+## Tarefa 05: Parâmetros para o controller
+
+### a) Saídas das requisições
+
+* **`curl -i http://127.0.0.1:8000/veiculos/0/simular | head -n 5`**
+```http
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Content-Type: text/html; charset=UTF-8
+curl -i http://127.0.0.1:8000/veiculos/0/simular/2.5 | head -n 5HTTPHTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Content-Type: text/html; charset=UTF-8
+curl -i "http://127.0.0.1:8000/veiculos/0/simular/2.5?formato=json"HTTPHTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Content-Type: application/json
+
+{"veiculo":"Mercedes-Benz","tipo":"Ônibus","quantidade":2.5,"total":12.5}
+curl -i http://127.0.0.1:8000/veiculos/99/simular/2 | head -n 5HTTPHTTP/1.1 404 Not Found
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Content-Type: text/html; charset=UTF-8
+
+b) Como cada pedaço da URL chega ao método e de onde vem o RequestO roteador lê a URI /veiculos/{indice}/simular/{quantidade?} e extrai cada segmento dinâmico na ordem em que aparece: o primeiro valor (0) é validado por ->whereNumber('indice') e convertido para int $indice; o segundo valor (2.5) é validado pela expressão regular [0-9]+(\.[0-9]+)? e convertido para float $quantidade (assumindo o valor padrão 1 quando omitido na URL).Já o parâmetro Request $request não vem da URL: ele é injetado automaticamente pelo Service Container do Laravel por meio do type-hinting na assinatura do método, permitindo ler a query string (?formato=json) através de $request->query('formato').c) O que acontece ao tirar o = 1 do método e acessar /veiculos/0/simularAo remover o valor padrão = 1 da assinatura float $quantidade e acessar /veiculos/0/simular, ocorre o seguinte erro:PlaintextArgumentCountError: Too few arguments to function App\Http\Controllers\VeiculoController::simular(), 2 passed and exactly 3 expected
+
+Explicação: O ? em {quantidade?} diz ao roteador do Laravel que o segundo parâmetro da URL é opcional, então ele passa apenas 2 argumentos para o método ($request e $indice). Sem o = 1 na assinatura PHP, o terceiro parâmetro ($quantidade) continua obrigatório na função, gerando o ArgumentCountError.   

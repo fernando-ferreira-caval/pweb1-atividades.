@@ -99,3 +99,20 @@ public function store(Request $request)
         ->with('sucesso', "{$veiculo->getModelo()} cadastrado!");
 }
 }
+
+public function simular(Request $request, int $indice, float $quantidade = 1)
+{
+    $veiculo = $this->itens()[$indice] ?? abort(404);
+    $total = $veiculo->calcularCusto($quantidade);
+
+    if ($request->query('formato') === 'json') {
+        return response()->json([
+            'veiculo' => $veiculo->getModelo(),
+            'tipo' => $veiculo->tipo(),
+            'quantidade' => $quantidade,
+            'total' => $total,
+        ]);
+    }
+
+    return view('veiculos.simular', compact('veiculo', 'indice', 'quantidade', 'total'));
+}
