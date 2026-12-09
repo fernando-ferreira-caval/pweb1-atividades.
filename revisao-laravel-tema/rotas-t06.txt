@@ -1,25 +1,20 @@
 
-   ReflectionException 
+  GET|HEAD   / inicio › PaginaController@inicio
+  GET|POST|HEAD contato contato › PaginaControl…
+  ANY        eco ............. routes/web.php:18
+  ANY        frota Illuminate\Routing › Redirec…
+  ANY        inicio Illuminate\Routing › Redire…
+  GET|HEAD   manutencao ........................ 
+  GET|HEAD   simular/{quantidade} routes/web.ph…
+  GET|HEAD   sobre ....................... sobre
+  GET|HEAD   status .......... routes/web.php:31
+  GET|HEAD   veiculos veiculos.index › VeiculoC…
+  POST       veiculos veiculos.store › VeiculoC…
+  GET|HEAD   veiculos/json veiculos.json › Veic…
+  GET|HEAD   veiculos/novo veiculos.create › Ve…
+  GET|HEAD   veiculos/{indice} veiculos.show › …
+  GET|HEAD   veiculos/{indice}/simular/{quantidade?} veiculos.simular › VeiculoController@s…
+  GET|HEAD   {fallbackPlaceholder} routes/web.p…
 
-  Class "PaginaController" does not exist
-
-  at vendor/laravel/framework/src/Illuminate/Foundation/Console/RouteListCommand.php:290
-    286▕             if ($this->isFrameworkController($route)) {
-    287▕                 return false;
-    288▕             }
-    289▕ 
-  ➜ 290▕             $path = (new ReflectionClass($route->getControllerClass()))
-    291▕                 ->getFileName();
-    292▕         } else {
-    293▕             return false;
-    294▕         }
-
-      [2m+3 vendor frames [22m
-
-  4   [internal]:0
-      Illuminate\Foundation\Console\RouteListCommand::{closure:Illuminate\Foundation\Console\RouteListCommand::getRoutes():133}()
-      [2m+17 vendor frames [22m
-
-  22  artisan:16
-      Illuminate\Foundation\Application::handleCommand()
+                             Showing [16] routes
 

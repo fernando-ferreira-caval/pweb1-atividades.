@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\PaginaController;
 use Illuminate\Support\Facades\Route;
 use App\Domain\Transporte\Onibus;
 use App\Http\Controllers\VeiculoController;
@@ -97,8 +99,15 @@ Route::get('/veiculos/{indice}/simular/{quantidade?}', [VeiculoController::class
     ->where('quantidade', '[0-9]+(\.[0-9]+)?')
     ->name('veiculos.simular');
 
+Route::prefix('admin')
+    ->name('admin.')
+    ->controller(AdminController::class)
+    ->group(function () {
+        Route::get('/', 'painel')->name('painel');
+        Route::post('/limpar', 'limpar')->name('limpar');
+        Route::view('/ajuda', 'admin.ajuda')->name('ajuda');
+    });
 
-    
 Route::fallback(function () {
     return response()->view('nao-encontrada', [], 404);
 });

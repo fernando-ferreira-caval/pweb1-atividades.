@@ -249,3 +249,48 @@ Content-Type: text/html; charset=UTF-8
 b) Como cada pedaço da URL chega ao método e de onde vem o RequestO roteador lê a URI /veiculos/{indice}/simular/{quantidade?} e extrai cada segmento dinâmico na ordem em que aparece: o primeiro valor (0) é validado por ->whereNumber('indice') e convertido para int $indice; o segundo valor (2.5) é validado pela expressão regular [0-9]+(\.[0-9]+)? e convertido para float $quantidade (assumindo o valor padrão 1 quando omitido na URL).Já o parâmetro Request $request não vem da URL: ele é injetado automaticamente pelo Service Container do Laravel por meio do type-hinting na assinatura do método, permitindo ler a query string (?formato=json) através de $request->query('formato').c) O que acontece ao tirar o = 1 do método e acessar /veiculos/0/simularAo remover o valor padrão = 1 da assinatura float $quantidade e acessar /veiculos/0/simular, ocorre o seguinte erro:PlaintextArgumentCountError: Too few arguments to function App\Http\Controllers\VeiculoController::simular(), 2 passed and exactly 3 expected
 
 Explicação: O ? em {quantidade?} diz ao roteador do Laravel que o segundo parâmetro da URL é opcional, então ele passa apenas 2 argumentos para o método ($request e $indice). Sem o = 1 na assinatura PHP, o terceiro parâmetro ($quantidade) continua obrigatório na função, gerando o ArgumentCountError.   
+
+## Tarefa 06: Agrupando as rotas
+
+### a) Saída do `git diff --no-index rotas-t05.txt rotas-t06.txt` e explicação
+
+```diff
+diff --git a/rotas-t05.txt b/rotas-t06.txt
+--- a/rotas-t05.txt
++++ b/rotas-t06.txt
+@@ -1,5 +1,5 @@
+ 
+-  GET|HEAD   / inicio › Closure                
+-  GET|POST|HEAD contato contato › Closure                
++  GET|HEAD   / inicio › PaginaController@inicio
++  GET|POST|HEAD contato contato › PaginaController@contato
+   ANY        eco ............. routes/web.php:18
+Quais linhas mudaram e por quê: Mudaram apenas as linhas das rotas / (inicio) e /contato (contato), que deixaram de ser atendidas por Closure e passaram a apontar para PaginaController@inicio e PaginaController@contato. As rotas de veiculos não apareceram no diff porque o agrupamento com Route::controller, prefix('veiculos') e name('veiculos.') manteve exatamente os mesmos verbos, URLs, métodos e nomes que existiam na Tarefa 05.
+
+b) O que deixou de se repetir no routes/web.php e contagem de linhas
+O que deixou de se repetir: Deixaram de se repetir a referência às classes dos controllers (PaginaController::class e VeiculoController::class), o prefixo /veiculos nas URLs e o prefixo veiculos. nos nomes (->name(...)) de cada rota.
+
+Quantidade de linhas do routes/web.php: Antes tinha 113 linhas e agora tem 105 linhas.
+
+
+## Tarefa 07: Uma área administrativa
+
+### a) Saída de `php artisan route:list --path=admin`
+
+```text
+  GET|HEAD   admin admin.painel › AdminController@painel
+  GET|HEAD   admin/ajuda ........... admin.ajuda
+  POST       admin/limpar admin.limpar › AdminController@limpar
+
+                              Showing [3] routes
+b) Fluxo de cadastro, limpeza no painel e listagem
+Ao cadastrar dois veículos, eles foram armazenados na sessão (session('veiculos')) e contabilizados no painel /admin junto aos totais por tipo (Ônibus e Vans).
+
+Ao clicar em Limpar cadastros (POST /admin/limpar), o método session()->forget('veiculos') apagou os veículos adicionados na sessão e redirecionou de volta ao /admin com a mensagem de confirmação (Cadastros apagados.).
+
+Ao abrir /veiculos novamente, apenas os 3 veículos fixos iniciais permaneceram na listagem.
+
+c) O que muda se tirar o ponto de name('admin.') e onde o sistema quebra
+Sem o ponto final (name('admin')), o Laravel concatena o prefixo diretamente aos nomes internos, registrando adminpainel, adminajuda e adminlimpar em vez de admin.painel, admin.ajuda e admin.limpar.
+
+O sistema quebra imediatamente na renderização do menu (partials/menu.blade.php), pois route('admin.painel') lança uma RouteNotFoundException: Route [admin.painel] not defined.

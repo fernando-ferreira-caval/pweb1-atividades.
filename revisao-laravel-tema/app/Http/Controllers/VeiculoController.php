@@ -98,7 +98,7 @@ public function store(Request $request)
     return redirect()->route('veiculos.index')
         ->with('sucesso', "{$veiculo->getModelo()} cadastrado!");
 }
-}
+
 
 public function simular(Request $request, int $indice, float $quantidade = 1)
 {
@@ -115,4 +115,4 @@ public function simular(Request $request, int $indice, float $quantidade = 1)
     }
 
     return view('veiculos.simular', compact('veiculo', 'indice', 'quantidade', 'total'));
-}
+}}
