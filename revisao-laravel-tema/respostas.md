@@ -171,3 +171,47 @@ c) Quando usar Route::view e quando é preciso um controller?
 Usa-se Route::view para páginas estáticas ou informativas simples que apenas exibem uma view (com ou sem dados fixos e código HTTP específico), sem lógica de negócio.
 
 Usa-se um Controller quando a rota precisa processar regras de negócio, ler/gravar dados na sessão ou banco de dados, validar requisições ou tomar decisões dinâmicas antes de escolher a resposta.
+
+## Tarefa 04: Uma rota, vários verbos
+
+### Saídas
+```text
+$ curl -i -s -X DELETE [http://127.0.0.1:8000/contato](http://127.0.0.1:8000/contato) | head -n 1
+HTTP/1.1 405 Method Not Allowed
+
+$ curl -i -s -X POST [http://127.0.0.1:8000/contato](http://127.0.0.1:8000/contato) | head -n 1
+HTTP/1.1 419 unknown status
+
+$ curl -i -s "[http://127.0.0.1:8000/eco?x=1](http://127.0.0.1:8000/eco?x=1)" | grep -vi '^Set-Cookie:'
+HTTP/1.1 200 OK
+Host: 127.0.0.1:8000
+Connection: close
+X-Powered-By: PHP/8.5.13
+Cache-Control: no-cache, private
+Date: Wed, 09 Dec 2026 13:42:14 GMT
+Content-Type: application/json
+
+{"verbo":"GET","dados":{"x":"1"}}
+
+$ curl -i -s -X PUT [http://127.0.0.1:8000/eco](http://127.0.0.1:8000/eco) | head -n 1
+HTTP/1.1 419 unknown status
+
+a) No navegador: o envio vazio e um envio certo no /contato. Pelo terminal: curl.exe -i -X DELETE e curl.exe -i -X POST no /contato (primeira linha de cada).
+
+No navegador: Ao enviar o formulário vazio (ou com menos de 10 caracteres), o formulário recarrega exibindo o erro de validação da regra required|min:10 abaixo do campo. Ao enviar uma mensagem válida (com 10 caracteres ou mais), o sistema redireciona de volta e exibe a mensagem de sucesso "Mensagem recebida!".
+
+No terminal:
+
+DELETE /contato: HTTP/1.1 405 Method Not Allowed
+
+POST /contato: HTTP/1.1 419 unknown status
+
+b) curl.exe -i "http://127.0.0.1:8000/eco?x=1" e curl.exe -i -X PUT http://127.0.0.1:8000/eco. Se o any aceita todos os verbos, por que o PUT não chegou à closure?
+
+Embora o Route::any aceite qualquer verbo HTTP no roteador, todas as rotas declaradas em routes/web.php passam pelo grupo de middleware web, que inclui a proteção VerifyCsrfToken. O Laravel exige um token CSRF válido em requisições que alteram estado (POST, PUT, PATCH, DELETE). Como a requisição PUT via curl foi enviada sem token CSRF, o middleware interceptou e bloqueou a requisição com o código 419 antes mesmo de chegar à closure.
+
+c) Por que o DELETE no /contato deu um código e o POST pelo curl deu outro?
+
+O DELETE retornou 405 Method Not Allowed porque a rota /contato foi registrada com Route::match(['get', 'post'], ...), aceitando apenas GET e POST; o próprio roteador recusou o método DELETE antes dos middlewares de sessão/CSRF.
+
+Já o POST é um verbo aceito pela rota, então ele passou pelo roteamento, mas foi bloqueado logo em seguida pelo middleware de segurança CSRF com 419 por não conter um token @csrf válido.

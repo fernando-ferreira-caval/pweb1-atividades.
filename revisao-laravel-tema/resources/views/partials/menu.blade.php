@@ -6,4 +6,6 @@
     <a href="{{ route('veiculos.create') }}">Cadastrar</a>
 
     <a href="{{ route('sobre') }}">Sobre</a>
+
+    <a href="{{ route('contato') }}">Contato</a>
 </nav>

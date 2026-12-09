@@ -3,6 +3,21 @@
 use Illuminate\Support\Facades\Route;
 use App\Domain\Transporte\Onibus;
 use App\Http\Controllers\VeiculoController;
+use Illuminate\Http\Request;
+
+Route::match(['get', 'post'], '/contato', function (Request $request) {
+    if ($request->isMethod('post')) {
+        $request->validate(['mensagem' => 'required|min:10']);
+        return back()->with('sucesso', 'Mensagem recebida!');
+    }
+
+    return view('contato');
+})->name('contato');
+
+Route::any('/eco', function (Request $request) {
+    return ['verbo' => $request->method(), 'dados' => $request->all()];
+});
+
 
 Route::get('/', function () {
     return view('inicio', [
@@ -52,7 +67,7 @@ Route::get('/veiculos/json', [VeiculoController::class, 'json'])
 Route::post('/veiculos', [VeiculoController::class, 'store'])
     ->name('veiculos.store');
 
-    
+
 Route::view('/sobre', 'sobre', ['versao' => '2.0'])->name('sobre');
 Route::view('/manutencao', 'manutencao', [], 503);
 Route::permanentRedirect('/frota', '/veiculos');
