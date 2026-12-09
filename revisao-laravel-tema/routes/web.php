@@ -45,6 +45,10 @@ Route::get('/veiculos/{indice}', [VeiculoController::class, 'show'])
     ->whereNumber('indice')
     ->name('veiculos.show');
 
+Route::fallback(function () {
+    return response()->view('nao-encontrada', [], 404);
+});
+
 Route::get('/veiculos/json', [VeiculoController::class, 'json'])
     ->name('veiculos.json');
 
@@ -53,7 +57,3 @@ Route::get('/veiculos/json', [VeiculoController::class, 'json'])
 
 Route::post('/veiculos', [VeiculoController::class, 'store'])
     ->name('veiculos.store');
-
-Route::fallback(function () {
-    return response()->view('nao-encontrada', [], 404);
-});

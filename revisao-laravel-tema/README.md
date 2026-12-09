@@ -1,54 +1,45 @@
-# Revisão Laravel: Transporte Escolar
+# Sábado letivo (28/11/2026): do PHP ao Laravel com apoio de LLM
 
-Programação Web I | Tecnologia em ADS | IFCE Campus Boa Viagem
+**Aluno(a):** _(Fernando Everson Ferreira Cavalcante)_
+**Tema:** _(Tema 14: Transporte Escolar)_
+**Problema que o sistema resolve:** _(O sistema tem como objetivo facilitar o gerenciamento
+dos veículos utilizados no transporte escolar,
+permitindo a consulta e o cadastro de ônibus e vans.)_
+**Versão do Laravel:** _(saída de `Laravel Framework 13.44.1`)_
 
-Nome: Fernando Everson Ferreira Cavalcante  
-Tema: Tema 14 — Transporte Escolar
+## Como rodar
 
-## Apresentação
-
-Este projeto é a continuação do `sabado-letivo`. O sistema utiliza as classes de veículos e as funcionalidades que já existiam no sábado para estudar novas formas de organizar rotas, controllers e resources no Laravel.
-
-## Classes do domínio
-
-| Classe | Função | Cálculo de custo |
-|---|---|---|
-| `Veiculo` | Classe abstrata com placa, modelo, capacidade e as regras comuns | Define o método abstrato `calcularCusto()` |
-| `Onibus` | Representa um veículo do tipo ônibus | Distância × R$ 5,00 |
-| `Van` | Representa um veículo do tipo van | Distância × R$ 3,00 |
-
-## Funcionalidades do ponto de partida
-
-- Página inicial com layout e menu compartilhados.
-- Listagem de ônibus e vans com custos calculados por polimorfismo.
-- Detalhes de um veículo e resposta 404 para índice inexistente.
-- Listagem dos veículos em JSON.
-- Cadastro com validação, CSRF e armazenamento dos dados na sessão.
-
-## Como executar
-
-Dentro da pasta `revisao-laravel-tema`:
-
-```bash
+```powershell
 composer install
-cp .env.example .env
+copy .env.example .env
 php artisan key:generate
 php artisan migrate
 php artisan serve
 ```
 
-Se o Laravel perguntar se deve criar o banco SQLite, responda `yes`.
+## Classes do domínio (R02)
 
-Acesse `http://127.0.0.1:8000`.
+Pasta: `app/Domain/_(Pasta)_`
 
-Para consultar o mapa de rotas sem as rotas internas dos pacotes:
+| Classe | Mãe ou filha | O que o método polimórfico faz nela |
+|---|---|---|
+| _(Produto)_ | mãe (abstrata) | _(declara `calcularPreco`)_ |
+| Onibus| filha |Calcula o custo multiplicando a distância por 5 |
+|Van | filha |Calcula o custo multiplicando a distância por 3 |
 
-```bash
-php artisan route:list --except-vendor
-```
+## Rotas (R10)
 
-Para executar os testes:
-
-```bash
-php artisan test
-```
+| Verbo | Endereço | Nome | Quem atende |
+|---|---|---|---|
+| GET | / | inicio | Closure |
+| GET | /sobre | — | Closure |
+| GET | /status | — | Closure |
+| GET | /simular/{quantidade} | — | Closure |
+| GET | /manutencao | — | Closure |
+| GET | /inicio | — | RedirectController |
+| GET | /veiculos | veiculos.index | VeiculoController@index |
+| GET | /veiculos/{indice} | veiculos.show | VeiculoController@show |
+| GET | /veiculos/json | veiculos.json | VeiculoController@json |
+| GET | /veiculos/novo | veiculos.create | VeiculoController@create |
+| POST | /veiculos | veiculos.store | VeiculoController@store |
+| GET | Endereço inexistente | — | Closure (fallback) |

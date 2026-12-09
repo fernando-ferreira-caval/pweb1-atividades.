@@ -1,12 +1,8 @@
 README.md
 respostas.md
-rotas-antes.txt
-composer.json
-composer.lock
+prompts.md
 routes/web.php
 app/Domain/Transporte/Veiculo.php
-app/Domain/Transporte/Onibus.php
-app/Domain/Transporte/Van.php
 app/Http/Controllers/VeiculoController.php
 resources/views/layouts/app.blade.php
 resources/views/partials/menu.blade.php
